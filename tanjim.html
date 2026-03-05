@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanjim 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-deep: #e91e8c;
+    --pink-mid: #f472b6;
+    --pink-light: #fce7f3;
+    --pink-pale: #fff0f7;
+    --cream: #fff8fc;
+    --text: #5a1a3a;
+    --accent: #ff6eb4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink-pale);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .heart-float {
+    position: absolute; font-size: 1.2rem; opacity: 0.15;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Main container */
+  .container {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 40px 20px;
+  }
+
+  /* Card */
+  .card {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(244,114,182,0.3);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(233,30,140,0.15), 0 0 0 1px rgba(255,255,255,0.8);
+    max-width: 580px; width: 100%;
+    padding: 48px 44px;
+    text-align: center;
+    animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Screen management */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeSlide 0.5s ease both; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typography */
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; color: var(--pink-deep);
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  .subtitle {
+    font-size: 1rem; color: #c06090; margin-bottom: 28px; line-height: 1.7;
+  }
+  .big-emoji { font-size: 3.5rem; margin-bottom: 16px; display: block; }
+  .message {
+    font-size: 1.05rem; color: var(--text); line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .smug {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.6rem; color: var(--pink-deep); margin-bottom: 16px;
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap; margin-top: 28px; position: relative;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, var(--pink-deep), var(--accent));
+    color: white; border: none; padding: 14px 40px;
+    border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(233,30,140,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 32px rgba(233,30,140,0.5);
+  }
+  .btn-yes:active { transform: scale(0.97); }
+
+  .btn-no {
+    background: white; color: var(--pink-deep);
+    border: 2px solid var(--pink-mid);
+    padding: 14px 40px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.15s;
+    position: absolute; /* positioned to move */
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* Next button */
+  .btn-next {
+    background: linear-gradient(135deg, #f472b6, var(--pink-deep));
+    color: white; border: none; padding: 14px 48px;
+    border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(233,30,140,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+  .btn-next:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(233,30,140,0.45); }
+
+  /* Progress dots */
+  .dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #f9c8e5; transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active { background: var(--pink-deep); transform: scale(1.3); }
+
+  /* Final confetti area */
+  .confetti-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+  .confetti-piece {
+    position: absolute; width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Heart burst */
+  .heart-burst {
+    position: fixed; pointer-events: none; z-index: 998;
+    font-size: 1.4rem; animation: burstOut 1s ease forwards;
+  }
+  @keyframes burstOut {
+    0% { opacity: 1; transform: translate(-50%,-50%) scale(0); }
+    50% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.2); }
+    100% { opacity: 0; transform: translate(calc(var(--dx)*2), calc(var(--dy)*2)) scale(0.8); }
+  }
+
+  /* Divider */
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    color: #f0a0cc; font-size: 0.85rem; margin: 20px 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #f0a0cc, transparent);
+  }
+
+  /* Tanjim name styling */
+  .name-highlight {
+    color: var(--pink-deep); font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.2em;
+  }
+
+  /* Promise list */
+  .promise-list {
+    list-style: none; text-align: left; margin: 16px 0;
+  }
+  .promise-list li {
+    padding: 8px 0; color: var(--text); font-size: 0.98rem;
+    border-bottom: 1px solid #fce7f3; display: flex; align-items: center; gap: 10px;
+  }
+  .promise-list li::before { content: '💗'; font-size: 1.1rem; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 24px; }
+    .title { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<div class="container">
+  <div class="card">
+
+    <!-- Progress dots -->
+    <div class="dots" id="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- SCREEN 1: Intro -->
+    <div class="screen active" id="s1">
+      <span class="big-emoji">🌸</span>
+      <h1 class="title">Hey, <span class="name-highlight">Tanjim</span>…</h1>
+      <p class="subtitle">There's something I've been holding in my heart for a while.<br>Can I share it with you?</p>
+      <div class="message">
+        I made this little place just for you — because you deserve something as sweet and special as you are. 🌷
+      </div>
+      <div class="divider">✨ a few questions ✨</div>
+      <p style="color:#c06090; font-size:0.95rem; margin-bottom:24px;">Just answer honestly, okay? 💕</p>
+      <div class="btn-group" id="btnGroup1">
+        <button class="btn-yes" onclick="handleYes(1)">Yes, go on 🥺</button>
+        <button class="btn-no" id="no1">Umm no 😅</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: Do you like me -->
+    <div class="screen" id="s2">
+      <span class="big-emoji">💌</span>
+      <p class="smug">"I knew it~" 😏</p>
+      <h1 class="title">Do you think about me… even a little?</h1>
+      <p class="subtitle">Because honestly? You're always on my mind. Morning, evening, always.</p>
+      <div class="message">
+        Every time I see you, my heart does something silly and I can't stop smiling for no reason. 🫶
+      </div>
+      <div class="btn-group" id="btnGroup2">
+        <button class="btn-yes" onclick="handleYes(2)">Maybe… yes 🙈</button>
+        <button class="btn-no" id="no2">No way!</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: Trust me -->
+    <div class="screen" id="s3">
+      <span class="big-emoji">🫀</span>
+      <p class="smug">"Hehe, as expected." 😌</p>
+      <h1 class="title">Can you trust me?</h1>
+      <p class="subtitle">I want you to know — I mean every word.</p>
+      <div class="message">
+        I promise I will <strong>never</strong> cheat on you. Not now. Not ever. 
+        You are more than enough — you are everything. I would never do anything to hurt you or make you feel small. 💍
+      </div>
+      <ul class="promise-list">
+        <li>I'll always be honest with you</li>
+        <li>I'll never make you feel second-best</li>
+        <li>Your heart is safe with me, always</li>
+        <li>I'll choose you, every single day</li>
+      </ul>
+      <div class="btn-group" id="btnGroup3">
+        <button class="btn-yes" onclick="handleYes(3)">I trust you 🥹</button>
+        <button class="btn-no" id="no3">I'm not sure…</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: Will you be mine -->
+    <div class="screen" id="s4">
+      <span class="big-emoji">💍</span>
+      <p class="smug">"I knew you'd trust me." 🥰</p>
+      <h1 class="title"><span class="name-highlight">Tanjim</span>… will you be mine?</h1>
+      <p class="subtitle">This is the one that matters most. 💓</p>
+      <div class="message">
+        I love you — more than words can fit on a screen. You're kind, you're wonderful, and I'm the luckiest person in the world to know you.<br><br>
+        So… what do you say? 🌹
+      </div>
+      <div class="btn-group" id="btnGroup4">
+        <button class="btn-yes" onclick="handleYes(4)">Yes!! 💗</button>
+        <button class="btn-no" id="no4">No…</button>
+      </div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="screen" id="sFinal">
+      <span class="big-emoji">🎉</span>
+      <p class="smug">"I literally KNEW it the whole time." 😏✨</p>
+      <h1 class="title">She said YES!!! 💍</h1>
+      <div class="divider">🌸 🌸 🌸</div>
+      <div class="message">
+        <strong style="color:var(--pink-deep); font-family:'Playfair Display',serif; font-size:1.15rem;">
+          You just made me the happiest person alive, <span class="name-highlight">Tanjim</span>. 💕
+        </strong>
+        <br><br>
+        I promise to love you gently, fiercely, and forever. I'll make you laugh on bad days, hold your hand through hard ones, and remind you every single day just how loved you are. 🌷
+        <br><br>
+        Thank you for saying yes. This is only the beginning. 🥂💗
+      </div>
+      <div style="font-size:2.5rem; letter-spacing:8px; margin: 20px 0;">💗💍🌸🌹💌</div>
+      <button class="btn-next" onclick="replayConfetti()">🎊 Celebrate again!</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<script>
+  // ---- Floating hearts background ----
+  const heartsContainer = document.getElementById('heartsContainer');
+  const emojis = ['💕','🌸','💗','✨','🌷','💖','🩷','🫶'];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 14) + 's';
+    h.style.animationDelay = (Math.random() * 14) + 's';
+    h.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    heartsContainer.appendChild(h);
+  }
+
+  // ---- No button fleeing logic ----
+  const screens = ['s1','s2','s3','s4'];
+  const noMessages = ["Nope! 😂","Still no! 🏃","You can't catch me! 😜","Runaway~ 🙈"];
+  
+  screens.forEach((sid, i) => {
+    const noBtn = document.getElementById('no' + (i+1));
+    const group = document.getElementById('btnGroup' + (i+1));
+    if (!noBtn) return;
+
+    // Position the no button absolutely
+    group.style.position = 'relative';
+    group.style.height = '60px';
+    group.style.marginTop = '28px';
+
+    const yesBtn = group.querySelector('.btn-yes');
+    yesBtn.style.position = 'absolute';
+    yesBtn.style.left = '50%';
+    yesBtn.style.transform = 'translateX(-150%)';
+
+    noBtn.style.left = '50%';
+    noBtn.style.top = '0';
+    noBtn.style.transform = 'translateX(20%)';
+
+    noBtn.addEventListener('mousemove', (e) => flee(noBtn, e, group));
+    noBtn.addEventListener('mouseenter', (e) => flee(noBtn, e, group));
+    noBtn.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      flee(noBtn, {clientX: t.clientX, clientY: t.clientY}, group);
+    });
+
+    noBtn.addEventListener('click', () => {
+      noBtn.textContent = noMessages[Math.floor(Math.random() * noMessages.length)];
+    });
+  });
+
+  function flee(btn, e, container) {
+    const rect = container.getBoundingClientRect();
+    const bRect = btn.getBoundingClientRect();
+    const bx = bRect.left + bRect.width / 2;
+    const by = bRect.top + bRect.height / 2;
+    const dx = bx - e.clientX;
+    const dy = by - e.clientY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist > 120) return;
+
+    const angle = Math.atan2(dy, dx);
+    const push = 130;
+    let newX = bRect.left + Math.cos(angle) * push - rect.left;
+    let newY = bRect.top + Math.sin(angle) * push - rect.top;
+
+    // Clamp within container
+    newX = Math.max(0, Math.min(rect.width - bRect.width, newX));
+    newY = Math.max(0, Math.min(60, newY));
+
+    btn.style.transition = 'left 0.18s, top 0.18s';
+    btn.style.left = newX + 'px';
+    btn.style.top = newY + 'px';
+    btn.style.transform = 'none';
+  }
+
+  // ---- Screen transitions ----
+  let currentScreen = 1;
+  const totalScreens = 4;
+
+  function handleYes(screenNum) {
+    burstHearts(event);
+    setTimeout(() => {
+      document.getElementById('s' + screenNum).classList.remove('active');
+      if (screenNum < totalScreens) {
+        currentScreen = screenNum + 1;
+        document.getElementById('s' + currentScreen).classList.add('active');
+        updateDots(currentScreen - 1);
+      } else {
+        document.getElementById('sFinal').classList.add('active');
+        updateDots(totalScreens);
+        launchConfetti();
+      }
+    }, 400);
+  }
+
+  function updateDots(active) {
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i <= active);
+    });
+  }
+
+  // ---- Confetti ----
+  function launchConfetti() {
+    const wrap = document.getElementById('confettiWrap');
+    wrap.innerHTML = '';
+    const colors = ['#ff6eb4','#f472b6','#fbbf24','#e91e8c','#fb7185','#c084fc','#fff'];
+    for (let i = 0; i < 90; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = '-20px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.width = (6 + Math.random() * 10) + 'px';
+      p.style.height = (6 + Math.random() * 10) + 'px';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.animationDuration = (2 + Math.random() * 3) + 's';
+      p.style.animationDelay = (Math.random() * 1.5) + 's';
+      wrap.appendChild(p);
+    }
+    setTimeout(() => wrap.innerHTML = '', 6000);
+  }
+
+  function replayConfetti() { launchConfetti(); }
+
+  // ---- Heart burst on Yes click ----
+  function burstHearts(e) {
+    const heartEmojis = ['💗','💕','🌸','✨','💖','🩷'];
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      const angle = (Math.PI * 2 / 10) * i;
+      const dist = 60 + Math.random() * 60;
+      h.style.left = (e.clientX) + 'px';
+      h.style.top = (e.clientY) + 'px';
+      h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      h.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1200);
+    }
+  }
+</script>
+</body>
+</html>
